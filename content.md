@@ -42,7 +42,7 @@ _最終更新: 2026-12-04_
 - 2026年度 一般社団法人OpenSUSI FirstTapeout 採択
 - 2026年度 福岡県飯塚市e-ZUKAスマートアプリコンテスト2026 トヨタ自動車九州賞
 - 2026年度 防衛省サイバーコンテストU-25学生大会 チーム4位
-- 2026年度 独立行政法人GPIF Finance Awards for Students 研究会　口頭発表
+- 2026年度 独立行政法人GPIF Finance Awards for Students 研究会 口頭発表
 
 
 ## 保持資格
