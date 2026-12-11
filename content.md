@@ -10,20 +10,20 @@ _最終更新: 2026-12-04_
 
 
 ## スキル
-- Language: 日・英・中・露
+- Language: JA/EN/ZH/RU
 - Tech: TypeScript, React, Node.js, Python/Pytorch, tensorflow, C/C++
 - Infrastracture/Tooling: AWS, Azure, Git, GitHub, Figma, Kicad, 3Dcad, Davinci Resolve
 
-## 実績・採択
-- 第11回全国小中学生ロボット選手権　中学生部門　県代表
-- PMCO 2019 Spring Split 11th
-- AQL2021 ジュニアの部 全国大会進出
+## 受賞・競争的資金採択等
+- 2017年度 第11回全国小中学生ロボット選手権　中学生部門　県代表
+- 2019年度 PMCO 2019 Spring Split 11th
+- 2021年度 AQLジュニアの部 全国大会進出
 - 2022年度 エコノミクス甲子園 全国大会出場
-- 第12期　半田スカラシップ奨学生
-- 2024/2025 九州大学QREC IB(アイディア・バトル) 採択
-- 令和7年度 福岡県糸島市学生アイディア社会実装補助金　採択
-- 福岡未踏 第3期 Solve 採択
-- Tokyo BCI Hackathon 2025 優勝
+- 2023年度　半田スカラシップ奨学生
+- 2024年度/2025年度 九州大学QREC IB(アイディア・バトル) 採択
+- 2025年度 福岡県糸島市学生アイディア社会実装補助金　採択
+- 2025年度 福岡未踏 第3期 Solve 採択
+- 2025年度 Tokyo BCI Hackathon 優勝
 - 2025年度 九州大学フォーラム　「KYUDAI NOW」in モンゴル・ウランバートル ポスター発表
 - 2025年度 九州大学 KAPPAプログラム 採択
 - 2026年度 日本財団HUMAIプログラム　採択
@@ -33,6 +33,7 @@ _最終更新: 2026-12-04_
 - 2026年度　OpenSUSI FirstTapeout 採択
 - 2026年度　e-ZUKAスマートアプリコンテスト2026 トヨタ自動車九州賞
 - 2026年度　防衛省サイバーコンテストU-25学生大会 チーム4位
+- 2026年度 GPIF Finance Awards for Students 研究会　口頭発表
 
 
 ## 保持資格
