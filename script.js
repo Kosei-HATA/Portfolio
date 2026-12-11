@@ -69,6 +69,27 @@ const fetchMarkdown = async (language) => {
   throw lastError ?? new Error(UI_TEXT[language].fetchError);
 };
 
+// Markdownの出力をデザイン用にゆるく構造化する（Markdown側の書き方は変えなくてよい）
+// 最初の h2 より前 → <header class="cv-header">、各 h2 以降 → <section class="cv-section">
+const structureSections = (root) => {
+  const nodes = [...root.childNodes];
+  const header = document.createElement("header");
+  header.className = "cv-header";
+  let current = header;
+  const blocks = [header];
+
+  nodes.forEach((node) => {
+    if (node.nodeType === Node.ELEMENT_NODE && node.tagName === "H2") {
+      current = document.createElement("section");
+      current.className = "cv-section";
+      blocks.push(current);
+    }
+    current.appendChild(node);
+  });
+
+  root.replaceChildren(...blocks.filter((block) => block.childNodes.length > 0));
+};
+
 const updateLanguageButtons = () => {
   const buttons = [langJa, langEn];
   buttons.forEach((button) => {
@@ -95,6 +116,7 @@ const loadMarkdownCv = async (language) => {
       breaks: true
     });
     resume.innerHTML = html;
+    structureSections(resume);
     document.documentElement.lang = language;
     localStorage.setItem(STORAGE_KEY, language);
 

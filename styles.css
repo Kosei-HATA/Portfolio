@@ -1,11 +1,15 @@
+/* =========================================================
+   Two Column — 見出しを左列、内容を右列に並べるレジュメ型。
+   白基調 + 濃紺の差し色。
+   ========================================================= */
 :root {
-  --bg: #f6f6f4;
+  --accent: #163d7a;
+  --accent-soft: #e8eef8;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --text: #202020;
-  --muted: #5f5f5f;
-  --line: #e7e7e7;
-  --accent: #2c2c2c;
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+  --text: #1c2330;
+  --muted: #5d6778;
+  --line: #e3e7ee;
 }
 
 * {
@@ -16,92 +20,80 @@ body {
   margin: 0;
   color: var(--text);
   background: var(--bg);
-  line-height: 1.6;
-  font-weight: 500;
+  line-height: 1.7;
+  font-weight: 400;
   font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont,
     sans-serif;
 }
 
 .container {
-  width: min(1080px, 92%);
+  width: min(960px, 92%);
   margin: 0 auto;
 }
 
+/* ---- top bar ---- */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid var(--line);
-  background: rgba(246, 246, 244, 0.95);
-  backdrop-filter: blur(6px);
+  background: var(--accent);
 }
 
 .topbar-inner {
-  min-height: 74px;
+  min-height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
-.topbar-brand {
-  display: grid;
-}
-
 .topbar-title {
   margin: 0;
-  font-size: 0.98rem;
-  letter-spacing: 0.06em;
+  font-size: 0.85rem;
   font-weight: 700;
-  color: #3e3e3e;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
 }
 
 .lang-switch {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #f8f8f7;
+  gap: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 4px;
+  overflow: hidden;
 }
 
 .lang-btn {
   border: 0;
-  border-radius: 999px;
   padding: 7px 12px;
   background: transparent;
-  color: #666;
-  font-size: 0.82rem;
-  font-weight: 500;
-  cursor: pointer;
+  color: rgba(255, 255, 255, 0.8);
+  font: inherit;
+  font-size: 0.78rem;
   line-height: 1;
+  cursor: pointer;
 }
 
 .lang-btn.is-active {
   background: #fff;
-  color: #222;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  color: var(--accent);
 }
 
 .lang-btn:focus-visible {
-  outline: 2px solid #9f9f9f;
-  outline-offset: 1px;
+  outline: 2px solid #fff;
+  outline-offset: -3px;
 }
 
+/* ---- sheet ---- */
 .sheet-wrap {
-  padding: 28px 0 44px;
+  padding: 48px 0 64px;
 }
 
 .sheet {
-  width: min(880px, 94%);
-  min-height: calc(100vh - 120px);
+  width: min(900px, 92%);
   margin: 0 auto;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  padding: 42px 44px;
 }
 
 .loading {
@@ -109,112 +101,169 @@ body {
   color: var(--muted);
 }
 
-.sheet h1,
-.sheet h2,
-.sheet h3 {
-  margin: 0;
-  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-  font-weight: 700;
+/* header */
+.cv-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "photo name"
+    "photo meta";
+  align-items: center;
+  column-gap: 32px;
+  padding-bottom: 28px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
 }
 
-.sheet h1 {
-  font-size: clamp(2rem, 5vw, 2.5rem);
+.cv-header h1 {
+  grid-area: name;
+  align-self: end;
+  margin: 0;
+  font-size: clamp(1.8rem, 4.6vw, 2.5rem);
   line-height: 1.2;
-  padding-bottom: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cv-header h1::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 14px;
+  background: var(--accent);
+}
+
+.cv-header > .avatar,
+.cv-header > :has(.avatar) {
+  grid-area: photo;
+  margin: 0;
+}
+
+.cv-header > p:not(:has(.avatar)) {
+  grid-area: meta;
+  align-self: start;
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.sheet img.avatar {
+  display: block;
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* sections: 左に見出し、右に内容 */
+.cv-section {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  column-gap: 32px;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 16px;
+}
+
+.cv-section:last-child {
+  border-bottom: 0;
+}
+
+.cv-section > * {
+  grid-column: 2;
 }
 
 .sheet h2 {
-  font-size: 1.26rem;
-  margin-top: 26px;
-  margin-bottom: 10px;
-  letter-spacing: 0.02em;
+  grid-column: 1;
+  grid-row: 1 / span 20;
+  margin: 0;
+  padding-top: 2px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .sheet h3 {
-  font-size: 1.05rem;
-  margin-top: 14px;
-  margin-bottom: 6px;
+  margin: 0 0 6px;
+  font-size: 1rem;
 }
 
 .sheet p {
-  margin: 10px 0;
+  margin: 0 0 6px;
 }
 
 .sheet ul {
-  margin: 8px 0 12px 22px;
+  margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .sheet li {
-  margin: 3px 0;
+  position: relative;
+  margin: 0 0 6px;
+  padding-left: 18px;
 }
 
-.sheet hr {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 16px 0;
+.sheet li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.82em;
+  width: 8px;
+  height: 2px;
+  background: var(--accent);
 }
 
 .sheet a {
   color: var(--accent);
-  text-underline-offset: 0.14em;
-}
-
-.sheet img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 10px 0 14px;
-  border-radius: 8px;
-}
-
-.sheet img.avatar {
-  width: 140px;
-  height: 140px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-}
-
-.sheet > *:first-child {
-  margin-top: 0;
+  text-underline-offset: 0.16em;
 }
 
 .sheet .error {
-  color: #7a1f1f;
+  color: #8a1f1f;
 }
 
 @media (max-width: 740px) {
-  .topbar-inner {
-    min-height: 64px;
+  .sheet-wrap {
+    padding-top: 28px;
   }
 
-  .topbar-title {
-    font-size: 0.9rem;
+  .cv-header {
+    column-gap: 18px;
   }
 
-  .lang-btn {
-    padding: 7px 10px;
-    font-size: 0.78rem;
+  .sheet img.avatar {
+    width: 88px;
+    height: 88px;
   }
 
-  .sheet {
-    padding: 26px 22px;
-    border-radius: 10px;
+  .cv-section {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-section > *,
+  .sheet h2 {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .sheet h2 {
+    margin-bottom: 10px;
   }
 }
 
 @media print {
   @page {
     size: A4;
-    margin: 12mm;
+    margin: 14mm;
   }
 
-  body {
-    background: #fff;
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .no-print {
@@ -227,17 +276,9 @@ body {
 
   .sheet {
     width: auto;
-    min-height: auto;
-    margin: 0;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 0;
   }
 
-  .sheet h1,
-  .sheet h2,
-  .sheet h3 {
-    break-after: avoid-page;
+  .sheet li {
+    break-inside: avoid;
   }
 }
