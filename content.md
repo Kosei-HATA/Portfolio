@@ -30,7 +30,8 @@ _最終更新: 2026-12-04_
 - Infrastracture/Tooling: AWS, Azure, Git, GitHub, Figma, Kicad, 3Dcad, Davinci Resolve
 
 ## 受賞・競争的資金採択等
-- 2017年度 第11回全国小中学生ロボット選手権　中学生部門　県代表
+- 2017年度 第11回全国小中学生ロボット選手権 中学生部門 県代表
+- 2017年度 東熱科学技術奨学財団 助成金　採択
 - 2019年度 PUBG Mobile Club Open 2019 Spring Split 11位
 - 2021年度 AQL(全日本クイズリーグ) ジュニアの部 全国大会進出
 - 2022年度 全国高校生金融経済クイズ選手権 和歌山県代表
